@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: linear-gradient(135deg, #f5f3ef 0%, #fff 100%);
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+}
+
+.luxury-gradient {
+  background: linear-gradient(135deg, #d4a574 0%, #f7e7ce 50%, #d4a574 100%);
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 165, 116, 0.3),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.btn-luxury {
+  @apply px-6 py-3 bg-rose-gold text-white font-semibold rounded-lg 
+         transform transition-all duration-300 hover:scale-105 hover:shadow-xl
+         hover:shadow-rose-gold/50;
+}
+
+.card-luxury {
+  @apply bg-white/80 backdrop-blur-sm rounded-xl shadow-lg 
+         border border-rose-gold/20 overflow-hidden
+         transition-all duration-300 hover:shadow-2xl hover:shadow-rose-gold/30;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f3ef;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4a574, #8b6f47);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a574;
+}
+
+/* Dark mode adjustments */
+.dark body {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: #f5f3ef;
+}
+
+.dark .card-luxury {
+  @apply bg-luxury-black/90 border-rose-gold/40;
+}
